@@ -1,5 +1,7 @@
 package com.ricardocanedo.sudoku.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Game {
@@ -7,6 +9,7 @@ public class Game {
     private GameStatusEnum status;
 
     private Integer row, col, number;
+    private List<String> messageBuffer;
 
     private final static Scanner scanner = new Scanner(System.in);
 
@@ -26,6 +29,7 @@ public class Game {
         this.board = new Board();
         this.board.initializeWithPuzzle();
         this.status = GameStatusEnum.IN_PROGRESS;
+        this.messageBuffer = new ArrayList<>();
     }
 
     public void start() {
@@ -33,6 +37,7 @@ public class Game {
 
         while (status == GameStatusEnum.IN_PROGRESS) {
             board.display();
+            displayMessages();
             makeMove();
 
             if (status == GameStatusEnum.FINISHED) {
@@ -40,15 +45,16 @@ public class Game {
             }
 
             if (board.addNumber(row, col, number)) {
-                System.out.println("Number added successfully.");
+                addMessage("Number added successfully.");
             } else {
-                System.out.println("Invalid move. Try again.");
+                addMessage("Invalid move. Try again.");
             }
 
             if (board.isComplete()) {
                 status = GameStatusEnum.COMPLETED;
                 board.display();
-                System.out.println("Congratulations! You've completed the Sudoku puzzle!");
+                addMessage("Congratulations! You've completed the Sudoku puzzle!");
+                displayMessages();
             }
         }
 
@@ -79,8 +85,8 @@ public class Game {
 
         String[] parts = input.split("[\\s,;]+");
         if (parts.length != 3) {
-            System.out.println("Invalid input. Please enter row, column and number.");
-            makeMove(); // Recursive to try again
+            addMessage("Invalid input. Please enter row, column and number.");
+            makeMove();
             return;
         }
 
@@ -89,8 +95,23 @@ public class Game {
             this.col = Integer.parseInt(parts[1]);
             this.number = Integer.parseInt(parts[2]);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid input. Please enter numeric values for row, column and number.");
-            makeMove(); // Recursive to try again
+            addMessage("Invalid input. Please enter numeric values for row, column and number.");
+            makeMove();
+        }
+    }
+
+    private void addMessage(String message) {
+        messageBuffer.add(message);
+    }
+
+    private void displayMessages() {
+        if (!messageBuffer.isEmpty()) {
+            System.out.println();
+            for (String message : messageBuffer) {
+                System.out.println(message);
+            }
+            System.out.println();
+            messageBuffer.clear();
         }
     }
 }
