@@ -1,12 +1,12 @@
-# Jogo Sudoku feito em Java
+# Sudoku Game in Java
 
-Este projeto é um jogo experimental criado para trabalhar os conceitos da linguagem java.
+This project is an experimental game created to practice Java language concepts.
 
-A versão atual conta com Command Line Interface para a entrada dos valores no tabuleiro do jogo.
+The current version provides a Command Line Interface for entering values on the game board.
 
-Divirta-se!
+Have fun!
 
-## Estrutura do Projeto
+## Project Structure
 
 ```
 sudoku/
@@ -14,85 +14,85 @@ sudoku/
 │   └── com/
 │       └── ricardocanedo/
 │           └── sudoku/
-│               ├── App.java           # Classe principal
-│               ├── model/             # Modelos de dados (Board, Cell)
-│               ├── service/           # Lógica de negócio (SudokuValidator)
-│               ├── util/              # Utilitários (InputHandler)
-│               └── exception/         # Exceções customizadas
+│               ├── App.java           # Main class
+│               ├── model/             # Data models (Board, Cell)
+│               ├── service/           # Business logic (SudokuValidator)
+│               ├── util/              # Utilities (InputHandler)
+│               └── exception/         # Custom exceptions
 ├── test/
 │   └── com/
 │       └── ricardocanedo/
-│           └── sudoku/                # Testes espelham estrutura de src
-├── resources/                         # Arquivos de configuração, assets
-├── docs/                              # Documentação adicional
-├── bin/                               # Compilados (ignorado no git)
-├── lib/                               # Bibliotecas externas (opcional)
-├── .vscode/                           # Configurações do editor
+│           └── sudoku/                # Tests mirror src structure
+├── resources/                         # Config files, assets
+├── docs/                              # Additional documentation
+├── bin/                               # Compiled artifacts (git-ignored)
+├── lib/                               # External libraries (optional)
+├── .vscode/                           # Editor settings
 ├── .gitignore
 └── README.md
 ```
 
-## Pré-requisitos
+## Prerequisites
 
-- Java JDK 8 ou superior instalado
-- Variável de ambiente JAVA_HOME configurada
+- Java JDK 8 or higher installed
+- JAVA_HOME environment variable configured
 
-## Compilando
+## Building
 
 ```bash
-# Compilar todos os arquivos do pacote
+# Compile all files in the package
 javac -d bin $(find src -name "*.java")
 
-# Ou usando wildcard (se shell suportar)
+# Or using wildcard (if the shell supports it)
 javac -d bin -sourcepath src src/com/ricardocanedo/sudoku/**/*.java
 ```
 
-## Executando
+## Running
 
 ```bash
 java -cp bin com.ricardocanedo.sudoku.App
 ```
 
-## Estrutura de Pacotes
+## Package Structure
 
-- `com.ricardocanedo.sudoku` - Pacote raiz
-- `com.ricardocanedo.sudoku.model` - Classes de domínio/entidades
-- `com.ricardocanedo.sudoku.service` - Lógica de negócio
-- `com.ricardocanedo.sudoku.util` - Utilitários e helpers
-- `com.ricardocanedo.sudoku.exception` - Exceções customizadas
+- `com.ricardocanedo.sudoku` - Root package
+- `com.ricardocanedo.sudoku.model` - Domain/entity classes
+- `com.ricardocanedo.sudoku.service` - Business logic
+- `com.ricardocanedo.sudoku.util` - Utilities and helpers
+- `com.ricardocanedo.sudoku.exception` - Custom exceptions
 
-## Próximos Passos (Projeto Profissional)
+## Next Steps (Professional Project)
 
 ### Build Automation
-- **Maven**: Gerenciamento de dependências e build
+- **Maven**: Dependency management and build
   ```xml
-  <!-- pom.xml na raiz do projeto -->
+  <!-- pom.xml at project root -->
   ```
-- **Gradle**: Alternativa ao Maven
+- **Gradle**: Alternative to Maven
   ```groovy
   // build.gradle
   ```
 
-### Testes
-- JUnit 5 para testes unitários
-- Mockito para mocks
-- Cobertura de testes com JaCoCo
+### Testing
+- JUnit 5 for unit tests
+- Mockito for mocks
+- Code coverage with JaCoCo
 
-### Qualidade de Código
-- Checkstyle para padrões de código
-- SpotBugs para análise estática
-- SonarQube para métricas
+### Code Quality
+- Checkstyle for code style
+- SpotBugs for static analysis
+- SonarQube for metrics
 
 ### CI/CD
 - GitHub Actions / GitLab CI
-- Testes automatizados em cada commit
-- Deploy automático
+- Automated tests on each commit
+- Automatic deployment
 
-### Documentação
-- Javadoc para documentar APIs
-- README detalhado
-- Diagramas UML (opcional)
+### Documentation
+- Javadoc to document APIs
+- Detailed README
+- UML diagrams (optional)
 
-## Licença
+## License
 
-[MIT](LICENSE) - especificar licença do projeto
+[MIT](LICENSE) - specify the project license
