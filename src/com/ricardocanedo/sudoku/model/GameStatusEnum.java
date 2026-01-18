@@ -3,7 +3,7 @@ package com.ricardocanedo.sudoku.model;
 public enum GameStatusEnum {
     IN_PROGRESS("Game in progress"),
     COMPLETED("Game completed"),
-    INCOMPLETE("Game incomplete");
+    FINISHED("Game finished");
 
     private final String description;
 
