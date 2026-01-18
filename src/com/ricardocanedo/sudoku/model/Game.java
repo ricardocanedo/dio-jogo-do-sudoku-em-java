@@ -10,20 +10,21 @@ public class Game {
 
     private final String WELCOME_MESSAGE = 
         "\n"+
-        "=======================================\n" +
-        "|     Welcome to Sudoku Game!        |\n" +
-        "=======================================\n" +
+        "==========================================\n" +
+        "|         Welcome to Sudoku Game!        |\n" +
+        "==========================================\n" +
         "\n";
 
     private final String GOODBYE_MESSAGE = 
         "\n"+
-        "=======================================\n" +
-        "|       Thanks for playing!          |\n" +
-        "=======================================\n" +
+        "==========================================\n" +
+        "|           Thanks for playing!          |\n" +
+        "==========================================\n" +
         "\n";
 
     public Game() {
         this.board = new Board();
+        this.board.initializeWithPuzzle();
         this.status = GameStatusEnum.IN_PROGRESS;
 
         System.out.println(WELCOME_MESSAGE);
@@ -32,11 +33,12 @@ public class Game {
     public void start() {
         while(status == GameStatusEnum.IN_PROGRESS) {
             board.display();
-            System.out.println("Enter your move (row col number) or 'exit' to quit:");
+            System.out.println("Enter your move (row col number) or '0' to quit:");
+            System.out.print("> ");
             String input = scanner.nextLine();
 
-            if(input.equalsIgnoreCase("exit")) {
-                System.out.println("Thanks for playing!");
+            if(input.equalsIgnoreCase("0") || input.equalsIgnoreCase("quit") || input.equalsIgnoreCase("exit")) {
+                System.out.println(GOODBYE_MESSAGE);
                 break;
             }
 
