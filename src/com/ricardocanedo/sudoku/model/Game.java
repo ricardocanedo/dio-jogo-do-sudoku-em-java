@@ -1,15 +1,14 @@
 package com.ricardocanedo.sudoku.model;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
+import com.ricardocanedo.sudoku.util.MessageManager;
 
 public class Game {
     private Board board;
     private GameStatusEnum status;
 
     private Integer row, col, number;
-    private List<String> messageBuffer;
+    private MessageManager messageManager;
 
     private final static Scanner scanner = new Scanner(System.in);
 
@@ -29,7 +28,7 @@ public class Game {
         this.board = new Board();
         this.board.initializeWithPuzzle();
         this.status = GameStatusEnum.IN_PROGRESS;
-        this.messageBuffer = new ArrayList<>();
+        this.messageManager = new MessageManager();
     }
 
     public void start() {
@@ -37,7 +36,7 @@ public class Game {
 
         while (status == GameStatusEnum.IN_PROGRESS) {
             board.display();
-            displayMessages();
+            messageManager.display();
             makeMove();
 
             if (status == GameStatusEnum.FINISHED) {
@@ -45,16 +44,13 @@ public class Game {
             }
 
             if (board.addNumber(row, col, number)) {
-                addMessage("Number added successfully.");
+                messageManager.addMessage("Number added successfully.");
             } else {
-                addMessage("Invalid move. Try again.");
+                messageManager.addMessage("Invalid move. Try again.");
             }
 
             if (board.isComplete()) {
-                status = GameStatusEnum.COMPLETED;
-                board.display();
-                addMessage("Congratulations! You've completed the Sudoku puzzle!");
-                displayMessages();
+                completeGame();
             }
         }
 
@@ -85,7 +81,8 @@ public class Game {
 
         String[] parts = input.split("[\\s,;]+");
         if (parts.length != 3) {
-            addMessage("Invalid input. Please enter row, column and number.");
+            messageManager.addMessage("Invalid input. Please enter row, column and number.");
+            messageManager.display();
             makeMove();
             return;
         }
@@ -95,23 +92,16 @@ public class Game {
             this.col = Integer.parseInt(parts[1]);
             this.number = Integer.parseInt(parts[2]);
         } catch (NumberFormatException e) {
-            addMessage("Invalid input. Please enter numeric values for row, column and number.");
+            messageManager.addMessage("Invalid input. Please enter numeric values for row, column and number.");
+            messageManager.display();
             makeMove();
         }
     }
 
-    private void addMessage(String message) {
-        messageBuffer.add(message);
-    }
-
-    private void displayMessages() {
-        if (!messageBuffer.isEmpty()) {
-            System.out.println();
-            for (String message : messageBuffer) {
-                System.out.println(message);
-            }
-            System.out.println();
-            messageBuffer.clear();
-        }
+    private void completeGame() {
+        status = GameStatusEnum.COMPLETED;
+        board.display();
+        messageManager.addMessage("Congratulations! You've completed the Sudoku puzzle!");
+        messageManager.display();
     }
 }
