@@ -1,13 +1,16 @@
 package com.ricardocanedo.sudoku.model;
 
+import java.util.List;
 import java.util.Scanner;
 import com.ricardocanedo.sudoku.util.MessageManager;
 
 public class Game {
     private Board board;
     private GameStatusEnum status;
+    private GameMenu menu;
 
-    private Integer row, col, number;
+    private Integer row, col;
+    private String playerInput;
     private MessageManager messageManager;
 
     private final static Scanner scanner = new Scanner(System.in);
@@ -24,11 +27,15 @@ public class Game {
             "==========================================\n" +
             "\n";
 
+    private final List<String> exitOptions = List.of("exit", "quit");
+    private final List<String> instructionOptions = List.of("i", "instruction", "instructions", "h", "help", "menu");
+
     public Game() {
         this.board = new Board();
         this.board.initializeWithPuzzle();
         this.status = GameStatusEnum.IN_PROGRESS;
         this.messageManager = new MessageManager();
+        this.menu = new GameMenu();
     }
 
     public void start() {
@@ -37,17 +44,14 @@ public class Game {
         while (status == GameStatusEnum.IN_PROGRESS) {
             board.display();
             messageManager.display();
-            makeMove();
+
+            getCommand();
 
             if (status == GameStatusEnum.FINISHED) {
                 break;
             }
 
-            if (board.addNumber(row, col, number)) {
-                messageManager.addMessage("Number added successfully.");
-            } else {
-                messageManager.addMessage("Invalid move. Try again.");
-            }
+            makeMove();
 
             if (board.isComplete()) {
                 completeGame();
@@ -69,32 +73,53 @@ public class Game {
         this.status = status;
     }
 
-    private void makeMove() {
-        System.out.println("Enter your move (row col number) or '0' to quit:");
+    private void getCommand() {
+        System.out.println("Enter your move: row, col, number. Enter 'i' to instructions.");
         System.out.print("> ");
         String input = scanner.nextLine();
 
-        if (input.equalsIgnoreCase("0") || input.equalsIgnoreCase("quit") || input.equalsIgnoreCase("exit")) {
+        if (exitOptions.contains(input.toLowerCase())) {
             status = GameStatusEnum.FINISHED;
+            return;
+        }
+
+        if (instructionOptions.contains(input.toLowerCase())) {
+            messageManager.addMessage(menu.displayInstructions());
             return;
         }
 
         String[] parts = input.split("[\\s,;]+");
         if (parts.length != 3) {
-            messageManager.addMessage("Invalid input. Please enter row, column and number.");
-            messageManager.display();
-            makeMove();
+            messageManager.addMessage("Invalid input. Please enter row, column and number");
             return;
         }
 
         try {
             this.row = Integer.parseInt(parts[0]);
             this.col = Integer.parseInt(parts[1]);
-            this.number = Integer.parseInt(parts[2]);
+            this.playerInput = parts[2];
         } catch (NumberFormatException e) {
-            messageManager.addMessage("Invalid input. Please enter numeric values for row, column and number.");
-            messageManager.display();
-            makeMove();
+            messageManager.addMessage("Invalid input. Please enter numeric values for row, column and number");
+            return;
+        }
+    }
+
+    private void makeMove() {
+        if (row == null || col == null || playerInput == null) {
+            return;
+        }
+
+        if (playerInput.equalsIgnoreCase("x")) {
+            board.clearTile(row, col);
+            messageManager.addMessage(String.format("Cleared cell at (%d, %d).", row, col));
+            return;
+        }
+
+        boolean success = board.addNumber(row, col, playerInput);
+        if (success) {
+            messageManager.addMessage(String.format("Placed %s at (%d, %d).", playerInput, row, col));
+        } else {
+            messageManager.addMessage(String.format("Cannot place %s at (%d, %d). Invalid move.", playerInput, row, col));
         }
     }
 

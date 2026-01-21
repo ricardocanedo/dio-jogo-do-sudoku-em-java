@@ -43,7 +43,14 @@ public class Board {
         System.out.printf(BoardTemplate.BOARD_TEMPLATE, values);
     }
 
-    public boolean addNumber(int row, int col, int number) {
+    public boolean addNumber(int row, int col, String playerInput) {
+        int number;
+        try {  
+            number = Integer.parseInt(playerInput);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+
         if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
             return false;
         }
@@ -53,7 +60,6 @@ public class Board {
         }
 
         if (tiles[row][col].isFixed()) {
-            System.out.println("Cannot modify fixed tile!");
             return false;
         }
 
@@ -63,6 +69,19 @@ public class Board {
         }
 
         return false;
+    }
+
+    public boolean clearNumber(int row, int col) {
+        if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
+            return false;
+        }
+
+        if (tiles[row][col].isFixed()) {
+            return false;
+        }
+
+        tiles[row][col].clear();
+        return true;
     }
 
     private boolean isValidMove(int row, int col, int number) {
