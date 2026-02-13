@@ -1,5 +1,6 @@
 package com.ricardocanedo.sudoku.model;
 
+import com.ricardocanedo.sudoku.util.AnsiColors;
 import com.ricardocanedo.sudoku.util.BoardTemplate;
 
 public class Board {
@@ -36,7 +37,8 @@ public class Board {
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
                 Integer value = tiles[i][j].getValue();
-                values[index++] = value != null ? value : " ";
+                boolean isFixed = tiles[i][j].isFixed();
+                values[index++] = AnsiColors.formatTileValue(value, isFixed);
             }
         }
 
@@ -45,7 +47,7 @@ public class Board {
 
     public boolean addNumber(int row, int col, String playerInput) {
         int number;
-        try {  
+        try {
             number = Integer.parseInt(playerInput);
         } catch (NumberFormatException e) {
             return false;

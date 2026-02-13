@@ -109,9 +109,25 @@ public class Game {
             return;
         }
 
+        // check if is trying to modify a fixed position
+        if (board.getTile(row, col).isFixed()) {
+            messageManager.addMessage(String.format(
+                "Cannot modify cell at (%d, %d). This is a fixed position from the original puzzle!",
+                row, col
+            ));
+            return;
+        }
+
         if (playerInput.equalsIgnoreCase("x")) {
-            board.clearTile(row, col);
-            messageManager.addMessage(String.format("Cleared cell at (%d, %d).", row, col));
+            boolean cleared = board.clearNumber(row, col);
+            if (cleared) {
+                messageManager.addMessage(String.format("Cleared cell at (%d, %d).", row, col));
+            } else {
+                messageManager.addMessage(String.format(
+                    "Cannot clear cell at (%d, %d). Invalid position or fixed cell.",
+                    row, col
+                ));
+            }
             return;
         }
 
@@ -119,7 +135,10 @@ public class Game {
         if (success) {
             messageManager.addMessage(String.format("Placed %s at (%d, %d).", playerInput, row, col));
         } else {
-            messageManager.addMessage(String.format("Cannot place %s at (%d, %d). Invalid move.", playerInput, row, col));
+            messageManager.addMessage(String.format(
+                "Cannot place %s at (%d, %d). Invalid move.", 
+                playerInput, row, col
+            ));
         }
     }
 
